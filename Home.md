@@ -1,6 +1,9 @@
 
 Notes on how we might update the system
 
+refactor ops to take a configuration, then use a scheduler to pass that configuration:
+https://docs.dagster.io/concepts/partitions-schedules-sensors/schedules#schedules-that-provide-custom-run-config-and-tags
+
 * rework to separate gleaner and nabu into separate workflows.
 * gleaner runs, when complete it puts and asset that can be read
     * run step missing_report_s3 after this
