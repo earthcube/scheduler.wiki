@@ -26,3 +26,9 @@ Release triggers graph loading and report
 Release triggers summarize, and loading
 
 in ideal works, summarize triggers building of UI stack in portainer
+
+sources needs to be more dynamic to allow for adding to sources, and keep names in sync:
+* read the 'sources' config (aka gleaner for now) from docker,
+* generate an an asset
+* use that asset to create a new schedule with dagster 'config' objects (things that get passed to a job)
+* use that to call jobs with those configs
