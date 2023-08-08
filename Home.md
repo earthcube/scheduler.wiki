@@ -9,7 +9,8 @@ sources needs to be more dynamic to allow for adding to sources, and keep names 
 * generate an an asset
 * use that asset to create a new schedule with dagster 'config' objects (things that get passed to a job)
 * use that to call jobs with those configs
-* rework to separate gleaner and nabu into separate workflows.
+
+## rework to separate gleaner and nabu into separate workflows.
 * gleaner runs, when complete it puts and asset that can be read
     * run step missing_report_s3 after this
    
