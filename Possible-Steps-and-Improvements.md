@@ -1,6 +1,7 @@
 Priorities:
 * Steps
   * Weekly report
+  * meta for runtime of gleaner and nabu steps
   * summon count from missing
   * duplicate report.. if it looks like it can be done quickly.
 * configuration
@@ -18,6 +19,7 @@ Logic:
 
 
 Improvements:
+* capture how long they ran as meta of gleaner and nabu
 * some things are really "assets" where we might attach metadata about things like, Sitemap Counts, Summoned Counts.
   * so change to asset, and associate 'metadata' with the former 'op'
 * use a context object that it passed around, put metadata into object. at end of successful run we can add metadata for all stats.
