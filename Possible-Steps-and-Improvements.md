@@ -1,26 +1,49 @@
-Priorities:
-* Steps
-  * Weekly report
-  * meta for runtime of gleaner and nabu steps
-  * summon count from missing
-  * duplicate report.. if it looks like it can be done quickly.
-* configuration
-  * context and resource configuration
+# How we might view the present structure of the summoning.
+This has implications on how we structure the dagster system
 
-Logic:
+## Logic:
 * each organization is like a schema in a database. Fully independent, but in same database
 * each source is like a table in the database
 * each jsonld-url is like a row in a source database table (there can be multiple jsonlds on a page)
 
-* we realize that there will be duplicate records.
-  * first pass: are the sha's the same
-  * second pass: x-meta-url's the same
+# Rethink data loading
+Goal is to allow for one system to 'summon' and the other system to load.
+
+* one harvester to summon, and create release files.
+   * a set of realize files would be pushed to create a community/Tennant
+* then define a list of sources for a 'Tennant' that would load a list of sources into a graph store(s) and build a UI
+  * this would mean a sensor to watch for release files, then trigger 
+     * load to graph
+     * prune
+     * we may need a prune for _summary graph, too
+
+## Priorities:
+* Steps
+  * Weekly report
+  * dagster metadata for runtime of gleaner and nabu steps
+  * re-summon count from missing
+  * duplicate report.. if it looks like it can be done quickly.
+* configuration
+  * context and resource configuration
+
+## Duplicate
+
+### single source
+for inside a source, we can just check the URL's. But there can be more than one for a page.
+
+### between sources
+If files are duplicated between sources, we might want duplicate detection. Ideas
+
+* we realize that there will be duplicate records. We have bucket url report with sha's and csv's
+  * first pass: are the sha's the same 
+  * second pass: x-meta-url's the same 
+     * if the same url exists in two different sources, then this is different the the same url in a single source. Most likely a match.
   * third pass: titles. are titles similar.. can we do this with release files and AI?
 
 
 Improvements:
 * capture how long they ran as meta of gleaner and nabu
-* some things are really "assets" where we might attach metadata about things like, Sitemap Counts, Summoned Counts.
+* (dagster metatadata) some things are really "assets" where we might attach metadata about things like, Sitemap Counts, Summoned Counts.
   * so change to asset, and associate 'metadata' with the former 'op'
 * use a context object that it passed around, put metadata into object. at end of successful run we can add metadata for all stats.
 * use resourceConfigurations that can be configured per run
