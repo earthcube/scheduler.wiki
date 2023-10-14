@@ -41,7 +41,7 @@ If files are duplicated between sources, we might want duplicate detection. Idea
   * third pass: titles. are titles similar.. can we do this with release files and AI?
 
 
-Improvements:
+# Improvements:
 * capture how long they ran as meta of gleaner and nabu
 * (dagster metatadata) some things are really "assets" where we might attach metadata about things like, Sitemap Counts, Summoned Counts.
   * so change to asset, and associate 'metadata' with the former 'op'
@@ -56,7 +56,7 @@ Improvements:
 * asset checks
   * figure out how to add some asset checks
 
-Steps:
+# Steps:
 * (long term) start with a list of sources, create partition for each source.
 * sitemap count, and store sitemap files. Do this with a dagster_aws resource so that it will be kept locally, then stored in s3 during a run
 * gleaner logs: parse the tar file, and extract repository report, put information in metadata.
