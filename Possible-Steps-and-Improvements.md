@@ -14,7 +14,7 @@ In others, this workflow would be customize for a different set of tasks.
    * a set of realize files would be pushed to create a community/Tennant. 
    * Generate reports on summon, and graph information from 'release' file.
 * then define a list of sources for a 'Tennant' that would load a list of sources into a graph store(s) and build a UI
-  * this would mean a sensor to watch for release files, then trigger 
+  * this would mean a **sensor** to watch for release files, and execute steps: 
      * (EC) generate summary
      * load to graph
      * prune
