@@ -7,15 +7,19 @@ This has implications on how we structure the dagster system
 * each jsonld-url is like a row in a source database table (there can be multiple jsonlds on a page)
 
 # Rethink data loading
-Goal is to allow for one system to 'summon' and the other system to load.
+Goal is to allow for one set of tasks to 'summon' and second to be customized for a community. In EarhtCube use case, this would be load to graph, summary, and build a Tennant for  multiple communities.
+In others, this workflow would be customize for a different set of tasks.
 
 * one harvester to summon, and create release files.
-   * a set of realize files would be pushed to create a community/Tennant
+   * a set of realize files would be pushed to create a community/Tennant. 
+   * Generate reports on summon, and graph information from 'release' file.
 * then define a list of sources for a 'Tennant' that would load a list of sources into a graph store(s) and build a UI
   * this would mean a sensor to watch for release files, then trigger 
+     * (EC) generate summary
      * load to graph
      * prune
-     * we may need a prune for _summary graph, too
+     * (EC) we may need a prune for _summary graph, too
+     * generate reports on what loaded to graph.
 
 ## Priorities:
 * Steps
