@@ -1,17 +1,15 @@
 We are getting ready to land a big set of changes, but at the same time this might be how we test for 'DeCoder' Production
+There are tags for the code containers, so that you can keep a stable dagster UI, and change the code underneath.
 
 Dagster pulls code into a grpc server for each workspace on the deamon. 
-The hope that was if we separated the GRPC server from the daemon, that this would let us restart the GRPC container and not
-lose connections (docker wait) calls.
+We use  separate the GRPC servers from the daemon,
 
 It looks like that it not the case. Restarting the GRCP server restarts the code. Running processes get lost
 
-Now, we can change the code under the GRPC server, and that will not effect the running code (I hope). Might try the docker per graph/op approach.
+--Now, we can change the code under the GRPC server, and that will not effect the running code (I hope). Might try the docker per graph/op approach.--
+No. The code runs on the GRPC server, so updating can cause loss of runs. stop rruns before updating code
 
-This is different from the first approach which use a volume containing 'config' mounts.
-* need to add container that populates a volume
-  * pull from github, build generated code, move workflows to volume
-* use volumes_from to mount changed files in the dagster deamon.
+configs done. 
 
 # **older notes**
 ## test code locally
