@@ -10,25 +10,27 @@ This has implications on how we structure the dagster system
 Goal is to allow for one set of tasks to 'summon' and second to be customized for a community. In EarhtCube use case, this would be load to graph, summary, and build a Tennant for  multiple communities.
 In others, this workflow would be customize for a different set of tasks.
 
-* one harvester to summon, and create release files.
-   * a set of realize files would be pushed to create a community/Tennant. 
-   * Generate reports on summon, and graph information from 'release' file.
+* [x] one harvester to summon, and create release files.
+   * [x] a set of realize files would be pushed to create a community/Tennant. 
+   * [x] Generate reports on summon, and graph information from 'release' file.
 * then define a list of sources for a 'Tennant' that would load a list of sources into a graph store(s) and build a UI
-  * this would mean a **sensor** to watch for release files, and execute steps: 
+  * [x] this would mean a **sensor** to watch for release files, and execute steps: 
      * (EC) generate summary
-     * load to graph
-     * prune
-     * (EC) we may need a prune for _summary graph, too
+     * [x] prune
+     * [x] load to graph
+
+     * (EC) we may need a prune for _summary graph, too.
+
      * generate reports on what loaded to graph.
 
 ## Priorities:
 * Steps
-  * Weekly report
-  * dagster metadata for runtime of gleaner and nabu steps
+  * [x] Weekly report
+  * [x] dagster metadata for runtime of gleaner and nabu steps
   * re-summon count from missing
   * duplicate report.. if it looks like it can be done quickly.
-* configuration
-  * context and resource configuration
+* [x] configuration
+  * [x] context and resource configuration
 
 ## Duplicate
 
@@ -61,11 +63,11 @@ If files are duplicated between sources, we might want duplicate detection. Idea
   * figure out how to add some asset checks
 
 # Steps:
-* (long term) start with a list of sources, create partition for each source.
+* [x] (long term) start with a list of sources, create partition for each source.
 * sitemap count, and store sitemap files. Do this with a dagster_aws resource so that it will be kept locally, then stored in s3 during a run
-* gleaner logs: parse the tar file, and extract repository report, put information in metadata.
-* Missing report:
-  * summon count. From missing report(s), Put the summon count, and other stats in metadata in an asset. ( assetname: {SOURCE}_missing )
+* [x] gleaner logs: parse the tar file, and extract repository report, put information in metadata.
+* [x] Missing report:
+  * [x] summon count. From missing report(s), Put the summon count, and other stats in metadata in an asset. ( assetname: {SOURCE}_missing )
   * create an asset of the url's that did not get harvested/loaded. Future. Create a sensor to analyze/rerun those url's . I think if list is same, then sensor does not run. If it differs, then it should run.
 
 * weekly report
