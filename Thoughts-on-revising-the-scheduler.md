@@ -7,14 +7,14 @@ Begin with assets.
 * Step 1: ~~sources. Store in s3, when it changes, then run to generate a set of source assets.~~ almost. config is in s3
 What would happen if we redid so that the 'pygen' tool generated 'source' assets.
 
-Step 2. A scheduler, runs the list of source assets.
-The ops take a configuration that has the source, 
+Step 2. ~~A scheduler, runs the list of source assets.
+The ops take a configuration that has the source, ~~
 
 Do we grab a sitemap and store as an asset?
 
 Step 2.1 ~~an op generates a relasee file~~
 
-step 3. sensor picks up that an updated release file was generated, and runs the load steps, and report steps.
-Here some multi-asset approach is needed. If nothing is updated, we just need a report that we ran, we conquored. nothing changed. 
+step 3. ~~sensor picks up that an updated release file was generated, and runs the load steps, and report steps.~~
+Here some multi-asset approach is needed. If nothing is updated, we just need a report that we ran, we conquered. nothing changed. 
 
 Step 4. ui is created? tested in ui.
